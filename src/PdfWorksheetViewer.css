@@ -1,0 +1,173 @@
+.worksheet-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  background: #e9edf4;
+  color: #263247;
+}
+
+.worksheet-toolbar {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 16px;
+  background: #fff;
+  border-bottom: 1px solid #d8deea;
+  box-shadow: 0 2px 10px rgba(28, 43, 70, 0.08);
+  z-index: 2;
+}
+
+.worksheet-back,
+.worksheet-tools button {
+  border: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  color: #263247;
+  background: #eef2f8;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.worksheet-back {
+  background: #263765;
+  color: white;
+  flex-shrink: 0;
+}
+
+.worksheet-title {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+}
+
+.worksheet-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.worksheet-tools button.active {
+  background: #dce8ff;
+  color: #174b9b;
+  outline: 2px solid #7ba7ef;
+}
+
+.worksheet-tools button span {
+  font-size: 13px;
+}
+
+.worksheet-saved {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #188653;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  margin-left: 5px;
+}
+
+.worksheet-pages {
+  flex: 1;
+  overflow: auto;
+  padding: 22px 12px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.worksheet-page {
+  position: relative;
+  flex: 0 0 auto;
+  background: white;
+  box-shadow: 0 3px 18px rgba(30, 43, 65, 0.18);
+}
+
+.worksheet-pdf-canvas,
+.worksheet-pdf-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.worksheet-answer-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.worksheet-answer-layer.pen-mode {
+  cursor: crosshair;
+}
+
+.worksheet-answer-layer.text-mode {
+  cursor: text;
+}
+
+.worksheet-message {
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #43536c;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.worksheet-error {
+  color: #b42336;
+}
+
+.worksheet-spinner {
+  animation: worksheet-spin 1s linear infinite;
+}
+
+@keyframes worksheet-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 760px) {
+  .worksheet-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .worksheet-title {
+    order: 3;
+    flex-basis: 100%;
+    text-align: center;
+  }
+
+  .worksheet-tools {
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  .worksheet-tools button {
+    padding: 9px;
+  }
+
+  .worksheet-tools button span {
+    display: none;
+  }
+
+  .worksheet-saved {
+    display: none;
+  }
+}

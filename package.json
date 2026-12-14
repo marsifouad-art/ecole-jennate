@@ -1,0 +1,69 @@
+{
+  "name": "ecole-jennate",
+  "private": true,
+  "version": "1.0.3",
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "concurrently -k \"vite --host 127.0.0.1\" \"wait-on http://127.0.0.1:5173 && electron .\"",
+    "build": "vite build",
+    "lint": "oxlint .",
+    "preview": "vite preview",
+    "dist": "npm run build && electron-builder --win nsis --publish never",
+    "publish:update": "node scripts/publish-updates.cjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "electron-updater": "^6.6.2",
+    "lucide-react": "^1.84.0",
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tus-js-client": "^4.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "oxlint": "^1.94.0",
+    "vite": "^8.4.0",
+    "wait-on": "^9.5.1"
+  },
+  "build": {
+    "appId": "com.ecolejennate.app",
+    "productName": "École Jennate",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://hpsvohrgqfcjxjayyizb.supabase.co/storage/v1/object/public/ecole-jennate-updates/"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "artifactName": "ecole-jennate-setup-${version}.${ext}"
+  }
+}

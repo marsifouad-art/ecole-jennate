@@ -1,0 +1,298 @@
+
+.student-app {
+  min-height: 100vh;
+  width: 100%;
+  background: #10152d;
+  overflow-x: hidden;
+  font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+}
+
+.student-space-toolbar {
+  display: none !important;
+}
+
+.student-image-stage {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 56px);
+  min-height: 500px;
+  overflow: hidden;
+  background: #75d5ef;
+}
+
+.student-background-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: fill;
+  user-select: none;
+  pointer-events: none;
+}
+
+.image-hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  padding: 0;
+  margin: 0;
+  border: 3px solid transparent;
+  border-radius: 25px;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.image-hotspot:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.image-hotspot:active {
+  background: rgba(255, 255, 255, 0.18);
+  transform: scale(0.98);
+}
+
+.back-hotspot {
+  top: 1%;
+  left: 1%;
+  width: 24%;
+  height: 8%;
+  border-radius: 18px;
+}
+
+.french-hotspot {
+  left: 17%;
+  top: 52%;
+  width: 22%;
+  height: 39%;
+}
+
+.math-hotspot {
+  left: 39%;
+  top: 52%;
+  width: 22%;
+  height: 39%;
+}
+
+.english-hotspot {
+  left: 61%;
+  top: 52%;
+  width: 22%;
+  height: 39%;
+}
+
+/* LESSONS PAGE */
+
+.student-lessons-page {
+  min-height: calc(100vh - 56px);
+  padding: 35px 6%;
+  box-sizing: border-box;
+  background: linear-gradient(135deg, #d9f3e4, #d9efff);
+  color: #243047;
+  font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+}
+
+.student-lessons-header {
+  max-width: 1000px;
+  margin: 0 auto 35px;
+  text-align: center;
+}
+
+.student-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 22px;
+  margin-bottom: 25px;
+  border: 0;
+  border-radius: 18px;
+  background: white;
+  color: #27364b;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(53, 91, 126, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-back-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 rgba(53, 91, 126, 0.12);
+}
+
+.student-back-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 2px 0 rgba(53, 91, 126, 0.12);
+}
+
+.student-lessons-header h1 {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 800;
+  color: #f0a928;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.7);
+}
+
+.student-lessons-header p {
+  font-size: 21px;
+  font-weight: 700;
+  color: #52647a;
+}
+
+.student-lesson-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.student-lesson-card {
+  width: 100%;
+  min-height: 88px;
+  padding: 18px 23px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  border-radius: 23px;
+  background: white;
+  color: #27364b;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(65, 111, 145, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.student-lesson-card:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 rgba(65, 111, 145, 0.12);
+}
+
+.student-lesson-card:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 rgba(65, 111, 145, 0.12);
+}
+
+.student-lesson-card:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.student-lesson-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  background: #e7f2ff;
+  color: #4285d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.student-lesson-title {
+  flex: 1;
+  font-size: 21px;
+  font-weight: 800;
+  color: #27364b;
+}
+
+.student-lesson-arrow {
+  font-size: 38px;
+  font-weight: 800;
+  color: #8b9bb0;
+}
+
+.student-empty {
+  padding: 55px 20px;
+  text-align: center;
+  color: #52647a;
+}
+
+.student-empty svg {
+  color: #7da5c9;
+}
+
+.student-empty p {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* RETURN TO PARENT */
+
+.real-parent-back-button {
+  position: absolute;
+  z-index: 30;
+  top: 1.5%;
+  left: 1.2%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 25px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  background: #263765;
+  color: white;
+  font-size: 19px;
+  font-weight: 800;
+  font-family: 'Baloo 2', 'Segoe UI', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.real-parent-back-button:hover {
+  background: #354b87;
+  transform: translateY(-2px);
+}
+
+.real-parent-back-button:active {
+  transform: scale(0.97);
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .student-image-stage {
+    min-height: 450px;
+  }
+
+  .student-lessons-page {
+    padding: 25px 15px;
+  }
+
+  .student-lessons-header h1 {
+    font-size: 34px;
+  }
+
+  .student-lessons-header p {
+    font-size: 18px;
+  }
+
+  .student-lesson-card {
+    min-height: 76px;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .student-lesson-title {
+    font-size: 18px;
+  }
+
+  .student-back-button {
+    font-size: 16px;
+  }
+
+  .real-parent-back-button {
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 14px;
+    gap: 6px;
+  }
+}
