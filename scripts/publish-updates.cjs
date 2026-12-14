@@ -1,13 +1,9 @@
-const fs = require('node:fs/promises');
+const fs = require('node:fs');
 const path = require('node:path');
-const tus = require('tus-js-client');
+const { execSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
-const RELEASE_DIR = path.join(ROOT, 'release');
 const ENV_FILE = path.join(ROOT, '.env.update');
-
-const BUCKET = 'ecole-jennate-updates';
-const CHUNK_SIZE = 6 * 1024 * 1024;
 
 function parseEnv(source) {
   const result = {};
@@ -27,123 +23,57 @@ function parseEnv(source) {
   return result;
 }
 
-function uploadFile(projectUrl, secretKey, file, relativeName) {
-  return new Promise(async (resolve, reject) => {
-    try {
-      const buffer = await fs.readFile(file);
-      const sizeMB = (buffer.length / 1024 / 1024).toFixed(2);
+function main() {
+  console.log('\n========== ÉCOLE JENNATE ==========\n');
 
-      const contentType = relativeName.endsWith('.yml')
-        ? 'text/yaml'
-        : relativeName.endsWith('.blockmap')
-          ? 'application/octet-stream'
-          : 'application/vnd.microsoft.portable-executable';
-
-      const endpoint = `${projectUrl}/storage/v1/upload/resumable`;
-
-      console.log(`\nDébut upload: ${relativeName} (${sizeMB} MB)`);
-
-      const upload = new tus.Upload(buffer, {
-        endpoint,
-        chunkSize: CHUNK_SIZE,
-        retryDelays: [0, 3000, 5000, 10000, 20000, 30000],
-
-        headers: {
-          apikey: secretKey,
-        },
-
-        metadata: {
-          bucketName: BUCKET,
-          objectName: relativeName,
-          contentType,
-          cacheControl: '3600',
-        },
-
-        uploadSize: buffer.length,
-
-        onError(error) {
-          reject(error);
-        },
-
-        onProgress(bytesUploaded, bytesTotal) {
-          const percentage = ((bytesUploaded / bytesTotal) * 100).toFixed(1);
-          const uploadedMB = (bytesUploaded / 1024 / 1024).toFixed(2);
-          const totalMB = (bytesTotal / 1024 / 1024).toFixed(2);
-
-          process.stdout.write(
-            `\r${relativeName}: ${percentage}% (${uploadedMB}/${totalMB} MB)`
-          );
-        },
-
-        onSuccess() {
-          console.log(`\nUpload OK: ${relativeName}`);
-          resolve();
-        },
-      });
-
-      upload.start();
-    } catch (error) {
-      reject(error);
-    }
-  });
-}
-
-async function main() {
-  const env = parseEnv(await fs.readFile(ENV_FILE, 'utf8'));
-
-  const projectUrl = (env.SUPABASE_URL || '').replace(/\/$/, '');
-  const secretKey = env.SUPABASE_SERVICE_ROLE_KEY;
-
-  if (!projectUrl || !secretKey) {
-    throw new Error('SUPABASE_URL ou SUPABASE_SERVICE_ROLE_KEY manquant.');
+  if (!fs.existsSync(ENV_FILE)) {
+    throw new Error('.env.update introuvable.');
   }
 
-  const entries = await fs.readdir(RELEASE_DIR, {
-    withFileTypes: true,
+  const env = parseEnv(fs.readFileSync(ENV_FILE, 'utf8'));
+
+  if (!env.GH_TOKEN) {
+    throw new Error('GH_TOKEN manquant dans .env.update.');
+  }
+
+  if (env.GH_OWNER !== 'marsifouad-art' ||
+      env.GH_REPO !== 'ecole-jennate') {
+    throw new Error('Configuration GitHub incorrecte.');
+  }
+
+  const packageJson = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')
+  );
+
+  console.log(`Version à publier : ${packageJson.version}`);
+  console.log(`Repository : ${env.GH_OWNER}/${env.GH_REPO}`);
+
+  process.env.GH_TOKEN = env.GH_TOKEN;
+
+  console.log('\n[1/2] Construction de l’application...\n');
+
+  execSync('npm run build', {
+    cwd: ROOT,
+    stdio: 'inherit'
   });
 
-  const files = entries
-    .filter((entry) => entry.isFile())
-    .map((entry) => path.join(RELEASE_DIR, entry.name));
+  console.log('\n[2/2] Publication sur GitHub Releases...\n');
 
-  const installer = files.find((file) => /\.exe$/i.test(file));
-  const blockmap = files.find((file) => /\.exe\.blockmap$/i.test(file));
-  const manifest = files.find((file) => /^latest\.yml$/i.test(path.basename(file)));
+  execSync('npx electron-builder --win nsis --publish always', {
+    cwd: ROOT,
+    stdio: 'inherit',
+    env: process.env
+  });
 
-  if (!installer) throw new Error('Installateur .exe introuvable.');
-  if (!blockmap) throw new Error('Fichier .exe.blockmap introuvable.');
-  if (!manifest) throw new Error('latest.yml introuvable.');
-
-  console.log('\n========== PUBLICATION ÉCOLE JENNATE ==========\n');
-
-  await uploadFile(
-    projectUrl,
-    secretKey,
-    installer,
-    path.basename(installer)
-  );
-
-  await uploadFile(
-    projectUrl,
-    secretKey,
-    blockmap,
-    path.basename(blockmap)
-  );
-
-  // Le manifeste est publié en dernier.
-  await uploadFile(
-    projectUrl,
-    secretKey,
-    manifest,
-    'latest.yml'
-  );
-
-  console.log('\n==============================================');
+  console.log('\n======================================');
   console.log('PUBLICATION TERMINÉE AVEC SUCCÈS');
-  console.log('==============================================\n');
+  console.log('======================================\n');
 }
 
-main().catch((error) => {
-  console.error('\nPublication impossible:', error.message);
+try {
+  main();
+} catch (error) {
+  console.error('\nERREUR DE PUBLICATION :');
+  console.error(error.message);
   process.exitCode = 1;
-});
+}

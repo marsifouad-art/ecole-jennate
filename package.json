@@ -46,8 +46,10 @@
     ],
     "publish": [
       {
-        "provider": "generic",
-        "url": "https://hpsvohrgqfcjxjayyizb.supabase.co/storage/v1/object/public/ecole-jennate-updates/"
+        "provider": "github",
+        "owner": "marsifouad-art",
+        "repo": "ecole-jennate",
+        "releaseType": "release"
       }
     ],
     "win": {
