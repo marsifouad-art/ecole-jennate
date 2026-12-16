@@ -1,8 +1,8 @@
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { setAuthSessionPersistence, supabase } from "./supabase";
 import AuthScreen from "./AuthScreen";
 import App from "./App";
+import VirtualKeyboard from "./VirtualKeyboard";
 
 export default function AuthGate() {
   const [loading, setLoading] = useState(true);
@@ -151,6 +151,7 @@ export default function AuthGate() {
   async function handleLogin(email, password, rememberSession) {
     setLoginLoading(true);
     setError("");
+
     await setAuthSessionPersistence(rememberSession);
 
     const { data, error: loginError } =
@@ -228,148 +229,167 @@ export default function AuthGate() {
     setError("");
   }
 
+  // Écran de chargement.
   if (loading) {
     return (
-      <div className="auth-loading">
-        <div className="auth-spinner" />
-        <p>Chargement de votre espace...</p>
-      </div>
+      <>
+        <div className="auth-loading">
+          <div className="auth-spinner" />
+          <p>Chargement de votre espace...</p>
+        </div>
+
+        <VirtualKeyboard />
+      </>
     );
   }
 
   // Formulaire spécial de récupération du mot de passe.
   if (recoveryMode) {
     return (
-      <div className="auth-loading recovery-page">
-        <form
-          onSubmit={handlePasswordUpdate}
-          className="recovery-card"
-          style={{
-            width: "min(420px, 92vw)",
-            padding: "32px",
-            borderRadius: "20px",
-            background: "#171b38",
-            border: "1px solid #343963",
-            color: "#fff",
-          }}
-        >
-          <h1 style={{ marginTop: 0 }}>
-            Nouveau mot de passe
-          </h1>
-
-          <p style={{ color: "#aeb6d3" }}>
-            Choisissez un nouveau mot de passe pour votre compte.
-          </p>
-
-          <label
-            htmlFor="new-password"
-            style={{ display: "block", marginTop: "22px" }}
-          >
-            Nouveau mot de passe
-          </label>
-
-          <input
-            id="new-password"
-            type="password"
-            autoComplete="new-password"
-            value={newPassword}
-            onChange={(event) => setNewPassword(event.target.value)}
-            placeholder="8 caractères minimum"
-            minLength={8}
-            required
+      <>
+        <div className="auth-loading recovery-page">
+          <form
+            onSubmit={handlePasswordUpdate}
+            className="recovery-card"
             style={{
-              width: "100%",
-              boxSizing: "border-box",
-              padding: "14px",
-              marginTop: "8px",
-              borderRadius: "10px",
-              border: "1px solid #41486f",
-              background: "#0d122b",
+              width: "min(420px, 92vw)",
+              padding: "32px",
+              borderRadius: "20px",
+              background: "#171b38",
+              border: "1px solid #343963",
               color: "#fff",
             }}
-          />
-
-          <label
-            htmlFor="confirm-password"
-            style={{ display: "block", marginTop: "18px" }}
           >
-            Confirmer le mot de passe
-          </label>
+            <h1 style={{ marginTop: 0 }}>
+              Nouveau mot de passe
+            </h1>
 
-          <input
-            id="confirm-password"
-            type="password"
-            autoComplete="new-password"
-            value={confirmPassword}
-            onChange={(event) =>
-              setConfirmPassword(event.target.value)
-            }
-            placeholder="Répétez le mot de passe"
-            required
-            style={{
-              width: "100%",
-              boxSizing: "border-box",
-              padding: "14px",
-              marginTop: "8px",
-              borderRadius: "10px",
-              border: "1px solid #41486f",
-              background: "#0d122b",
-              color: "#fff",
-            }}
-          />
-
-          {recoveryError && (
-            <p style={{ color: "#ff8585", marginTop: "16px" }}>
-              {recoveryError}
+            <p style={{ color: "#aeb6d3" }}>
+              Choisissez un nouveau mot de passe pour votre compte.
             </p>
-          )}
 
-          {recoverySuccess && (
-            <p style={{ color: "#63d9a0", marginTop: "16px" }}>
-              {recoverySuccess}
-            </p>
-          )}
+            <label
+              htmlFor="new-password"
+              style={{ display: "block", marginTop: "22px" }}
+            >
+              Nouveau mot de passe
+            </label>
 
-          <button
-            type="submit"
-            disabled={recoveryLoading}
-            style={{
-              width: "100%",
-              padding: "15px",
-              marginTop: "24px",
-              border: 0,
-              borderRadius: "10px",
-              background: "linear-gradient(90deg, #a044ed, #5865f8)",
-              color: "#fff",
-              fontWeight: 700,
-              cursor: "pointer",
-            }}
-          >
-            {recoveryLoading
-              ? "Modification..."
-              : "Enregistrer le nouveau mot de passe"}
-          </button>
-        </form>
-      </div>
+            <input
+              id="new-password"
+              type="password"
+              autoComplete="new-password"
+              value={newPassword}
+              onChange={(event) => setNewPassword(event.target.value)}
+              placeholder="8 caractères minimum"
+              minLength={8}
+              required
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "14px",
+                marginTop: "8px",
+                borderRadius: "10px",
+                border: "1px solid #41486f",
+                background: "#0d122b",
+                color: "#fff",
+              }}
+            />
+
+            <label
+              htmlFor="confirm-password"
+              style={{ display: "block", marginTop: "18px" }}
+            >
+              Confirmer le mot de passe
+            </label>
+
+            <input
+              id="confirm-password"
+              type="password"
+              autoComplete="new-password"
+              value={confirmPassword}
+              onChange={(event) =>
+                setConfirmPassword(event.target.value)
+              }
+              placeholder="Répétez le mot de passe"
+              required
+              style={{
+                width: "100%",
+                boxSizing: "border-box",
+                padding: "14px",
+                marginTop: "8px",
+                borderRadius: "10px",
+                border: "1px solid #41486f",
+                background: "#0d122b",
+                color: "#fff",
+              }}
+            />
+
+            {recoveryError && (
+              <p style={{ color: "#ff8585", marginTop: "16px" }}>
+                {recoveryError}
+              </p>
+            )}
+
+            {recoverySuccess && (
+              <p style={{ color: "#63d9a0", marginTop: "16px" }}>
+                {recoverySuccess}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              disabled={recoveryLoading}
+              style={{
+                width: "100%",
+                padding: "15px",
+                marginTop: "24px",
+                border: 0,
+                borderRadius: "10px",
+                background: "linear-gradient(90deg, #a044ed, #5865f8)",
+                color: "#fff",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              {recoveryLoading
+                ? "Modification..."
+                : "Enregistrer le nouveau mot de passe"}
+            </button>
+          </form>
+        </div>
+
+        <VirtualKeyboard />
+      </>
     );
   }
 
+  // Écran de connexion.
   if (!session || !membership) {
     return (
-      <AuthScreen
-        onLogin={handleLogin}
-        loading={loginLoading}
-        error={error || recoveryError}
-      />
+      <>
+        <AuthScreen
+          onLogin={handleLogin}
+          loading={loginLoading}
+          error={error || recoveryError}
+        />
+
+        <VirtualKeyboard />
+      </>
     );
   }
 
+  // Application après connexion.
   return (
-    <App
-      userRole={membership.role}
-      familyId={membership.family_id}
-      currentUser={session.user}
-      onLogout={handleLogout}
-    />
+    <>
+      <App
+        userRole={membership.role}
+        familyId={membership.family_id}
+        currentUser={session.user}
+        onLogout={handleLogout}
+      />
+
+      <VirtualKeyboard />
+    </>
   );
 }

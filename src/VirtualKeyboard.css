@@ -1,0 +1,128 @@
+.virtual-keyboard {
+  position: fixed;
+  z-index: 99999;
+  left: 50%;
+  bottom: 10px;
+  transform: translateX(-50%);
+
+  width: min(680px, calc(100vw - 24px));
+  padding: 9px;
+
+  border: 1px solid rgba(166, 91, 255, 0.4);
+  border-radius: 18px;
+
+  background: rgba(18, 23, 49, 0.98);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+
+  backdrop-filter: blur(18px);
+  font-family: Inter, "Segoe UI", sans-serif;
+}
+
+.vk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 7px;
+  padding: 0 4px;
+  color: #d9c4ff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vk-close {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  cursor: pointer;
+}
+
+.vk-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 5px;
+}
+
+.vk-key {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  border: 1px solid rgba(170, 160, 230, 0.18);
+  border-radius: 8px;
+  background: #252d52;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.12s;
+}
+
+.vk-key:hover {
+  background: #6541a8;
+}
+
+.vk-key:active {
+  transform: scale(0.94);
+  background: #9253df;
+}
+
+.vk-special {
+  flex: 1.25;
+  background: #343d68;
+  font-size: 11px;
+}
+
+.vk-special.active {
+  background: #8249c9;
+}
+
+.vk-space {
+  flex: 3;
+  font-size: 11px;
+}
+
+.vk-enter {
+  flex: 1.6;
+  background: linear-gradient(110deg, #7041dc, #a54ee9);
+}
+
+/* رفع بطاقة تسجيل الدخول عندما يظهر الكلافيي */
+body:has(.virtual-keyboard) .auth-page {
+  align-items: flex-start;
+  padding-top: 12px;
+  padding-bottom: 280px;
+}
+
+/* السماح بالتمرير إذا كانت الشاشة صغيرة */
+body:has(.virtual-keyboard) {
+  overflow-y: auto;
+}
+
+@media (max-width: 600px) {
+  .virtual-keyboard {
+    bottom: 6px;
+    padding: 7px;
+  }
+
+  .vk-row {
+    gap: 3px;
+    margin-bottom: 4px;
+  }
+
+  .vk-key {
+    height: 34px;
+    border-radius: 7px;
+    font-size: 11px;
+  }
+
+  .vk-special {
+    font-size: 9px;
+  }
+
+  body:has(.virtual-keyboard) .auth-page {
+    padding-top: 8px;
+  }
+}
